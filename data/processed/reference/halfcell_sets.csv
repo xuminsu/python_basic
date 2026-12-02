@@ -1,0 +1,10 @@
+set,positive,negative,cell,reference,v_min_V,v_max_V,q_nominal_Ah,x0,x100,y100,y0,neg_monotonic,pos_monotonic,n_nan
+Ai2020,LCO,graphite,Enertech 파우치,"Ai et al., J. Electrochem. Soc. 167 (2020) 013512",3,4.2,2.28,0.00508372,0.848167,0.429801,0.966053,False,True,0
+Marquis2019,LCO,graphite,Kokam SLPB78205130H,"Marquis et al., J. Electrochem. Soc. 166 (2019) A3693",3.105,4.1,0.680616,0.183223,0.949321,0.512596,0.961025,False,True,0
+Ramadass2004,LCO,graphite,Sony 18650,"Ramadass et al., J. Electrochem. Soc. 151 (2004) A196",2.8,4.2,1,0.0376737,0.869088,0.430107,0.880266,True,False,0
+Ecker2015,Li(Ni0.4Co0.6)O2,graphite,Kokam SLPB75106100 7.5 Ah,"Ecker et al., J. Electrochem. Soc. 162 (2015) A1836, A1849",2.5,4.2,0.15625,0.00355037,0.848423,0.23526,0.929081,True,True,0
+Chen2020,NMC811,graphite-SiOx,LG M50 21700,"Chen et al., J. Electrochem. Soc. 167 (2020) 080534",2.5,4.2,5,0.0263458,0.910618,0.263845,0.853975,True,True,0
+ORegan2022,NMC811,graphite-SiOx,LG M50 21700,"O'Regan et al., Electrochim. Acta 425 (2022) 140700",2.5,4.4,5,0.0295624,0.999738,0.252555,0.957271,True,True,0
+Mohtat2020,NMC532,graphite,UMBL 파우치,"Mohtat et al., J. Electrochem. Soc. 167 (2020) 110561",2.8,4.2,5,0.00149924,0.833395,0.0335239,0.890908,True,True,0
+NCA_Kim2011,NCA,graphite,원통형,"Kim et al., J. Electrochem. Soc. 158 (2011) A955",2.7,4.2,0.43,0.0681986,0.696546,0.342123,0.983037,True,True,0
+Prada2013,LFP,graphite,A123 26650,"Prada et al., J. Electrochem. Soc. 160 (2013) A616",2,3.6,2.3,0.0176179,0.810043,0.00376159,0.703502,True,True,0

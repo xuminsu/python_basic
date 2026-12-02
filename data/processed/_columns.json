@@ -1,0 +1,203 @@
+{
+ "lipo/timeseries.csv.gz": {
+  "desc": "LiPO_1 의 모든 충전·방전 시계열(1초 간격). 중복 저장된 앞 조각은 뺐다.",
+  "rows": 1088955,
+  "cols": {
+   "phase": "std=기준 시험(1 A), par=EIS 사이 부분 방전(1 A), stress=가혹 사이클(충전 1 A, 방전 3 A)",
+   "cycle": "가혹 사이클 번호(0~204). std·par 는 점검 시점 번호(0,45,90,116,135,180,204)",
+   "step": "std: 0 보충 충전, 1 방전, 2 충전 / par: 부분 방전 순서 k / stress: 0",
+   "kind": "charge 또는 discharge",
+   "t_s": "그 파일 안에서의 시간[s]",
+   "i_A": "전류[A], 충전 +, 방전 -",
+   "v_V": "단자 전압[V]",
+   "q_Ah": "전류를 적분한 전하량[Ah], 파일 시작에서 0, 충전 +"
+  },
+  "n_cols": 8
+ },
+ "lipo/cycle_features.csv": {
+  "desc": "가혹 사이클마다 한 줄. 사이클 n = 충전 n(1 A CC-CV) 다음 방전 n(3 A). ML 의 기본 표.",
+  "rows": 205,
+  "cols": {
+   "cycle": "가혹 사이클 번호",
+   "after_checkpoint": "바로 앞에 점검(기준 시험+EIS)이 있었나. 충전 시작 전압 3.3 V 미만으로 판정",
+   "paused": "측정이 멈췄다 이어진 사이클(79 충전, 196 방전)",
+   "q_dis_Ah": "3 A 방전 용량(전류 적분)",
+   "q_chg_Ah": "1 A CC-CV 충전 용량",
+   "q_chg_cc_Ah / q_chg_cv_Ah": "정전류 / 정전압 구간 용량",
+   "cc_fraction": "충전 용량 중 정전류 비율(저항이 커지면 줄어든다)",
+   "t_chg_cc_s / t_chg_cv_s / t_dis_s": "구간 시간",
+   "ce": "방전 용량 / 충전 용량. ce_valid 가 참일 때만 쿨롱 효율로 읽는다",
+   "v_mean_chg_V / v_mean_dis_V": "에너지/용량 = 평균 전압",
+   "e_chg_Wh / e_dis_Wh / energy_eff": "에너지와 에너지 효율",
+   "v_start_chg_V": "충전 첫 점 전압(직전 방전 뒤 쉬고 난 값에 가깝다)",
+   "v_start_dis_V / v_dis_10s_V": "3 A 방전 0.3초·10초 전압",
+   "dv_chg_dis_soc50_V / r_proxy_soc50_Ohm": "SOC 50% 에서 충전·방전 전압 차, 그것을 4 A 로 나눈 저항 대용값(확산 분극 포함)",
+   "ica_pk1_V, ica_pk1_AhV": "1 A 충전 dQ/dV 의 가장 큰 봉우리의 위치와 높이(1 A 에서는 봉우리가 하나만 뚜렷하다)",
+   "ica_3p70V_AhV": "3.70 V(낮은 전압 쪽 어깨)에서의 dQ/dV",
+   "q_stress_file_Ah": "원본 Capacity_stress.csv 값(204번은 없음)",
+   "soh_dis": "q_dis / 첫 사이클 q_dis",
+   "ce_valid": "after_checkpoint 의 반대"
+  },
+  "n_cols": 28
+ },
+ "lipo/ica_charge_wide.csv": {
+  "desc": "사이클 x 전압 격자(3.55~4.19 V, 5 mV)의 dQ/dV [Ah/V]. 1 A 정전류 충전 구간, Savitzky-Golay 31 mV·3차.",
+  "rows": 205,
+  "cols": {
+   "cycle": "가혹 사이클 번호",
+   "V3.550 …": "그 전압에서의 dQ/dV. 곡선이 닿지 않은 곳은 빈칸"
+  },
+  "n_cols": 130
+ },
+ "lipo/qv_charge_wide.csv": {
+  "desc": "사이클 x 전압 격자의 충전 전하량 Q(V) [Ah]. 1 A 정전류 충전 구간.",
+  "rows": 205,
+  "cols": {
+   "cycle": "가혹 사이클 번호",
+   "V3.550 …": "그 전압에 닿을 때까지 충전된 전하량"
+  },
+  "n_cols": 130
+ },
+ "lipo/vq_discharge_wide.csv": {
+  "desc": "사이클 x 용량 격자(0~1.04 Ah, 5 mAh)의 3 A 방전 전압 V(Q) [V].",
+  "rows": 205,
+  "cols": {
+   "cycle": "가혹 사이클 번호",
+   "Q0.000 …": "그만큼 방전했을 때의 전압. 방전이 끝난 뒤는 빈칸"
+  },
+  "n_cols": 210
+ },
+ "lipo/eis_spectra.csv": {
+  "desc": "점검 시점 7개 x SOC 단계별 EIS(45점, 5 kHz~0.2 Hz).",
+  "rows": 2835,
+  "cols": {
+   "cycle": "점검 시점",
+   "k": "측정 순서(0 = 만충)",
+   "soc_file": "원본 SOC.csv 값",
+   "soc_cc": "부분 방전 전하량으로 다시 센 SOC = 1 - (k번째 EIS 전까지 방전량)/기준 용량",
+   "freq_Hz": "주파수",
+   "zre_Ohm": "Z'",
+   "zim_Ohm": "Z'' (음수가 용량성. 나이퀴스트는 -zim 을 그린다)"
+  },
+  "n_cols": 7
+ },
+ "lipo/ecm_fit.csv": {
+  "desc": "원본 LiPO_1_fit 의 등가회로 맞춤값과 오차를 한 표로. 회로: L + R0 + (R1||CPE1) + (R2||CPE2) + 바르부르크 꼬리 1/(Q (jw)^0.5).",
+  "rows": 63,
+  "cols": {
+   "cycle, k, soc_file, soc_cc": "eis_spectra 와 같다",
+   "R0": "옴 저항[Ohm] (원본 열 이름 RO)",
+   "R1, Q1, a1": "첫째 호: 저항, CPE 계수, CPE 지수",
+   "R2, Q2, a2": "둘째 호",
+   "Q": "저주파 꼬리(확산)의 계수. 지수를 0.5 로 두어야 원본 스펙트럼이 재현된다(qc.json 참고)",
+   "L": "인덕턴스[H]",
+   "*_err": "원본 model_fit_err 파일의 값(맞춤 오차. 정의는 원본 설명 확인 필요)",
+   "R_sum": "R0+R1+R2",
+   "model_rmse_Ohm": "이 맞춤값으로 그린 스펙트럼과 측정의 RMSE"
+  },
+  "n_cols": 24
+ },
+ "lipo/eis_features.csv": {
+  "desc": "스펙트럼에서 모델 없이 읽은 값. 스펙트럼마다 한 줄.",
+  "rows": 63,
+  "cols": {
+   "r_hf_Ohm": "실수축과 만나는 점의 Z'",
+   "arc_top_freq_Hz / arc_top_negzim_Ohm": "호 꼭대기의 주파수와 -Z''",
+   "zre_lf_Ohm / negzim_lf_Ohm / f_lf_Hz": "가장 낮은 주파수에서의 값",
+   "zre_{f}Hz_Ohm / negzim_{f}Hz_Ohm": "1000·100·10·1 Hz 로 보간한 값"
+  },
+  "n_cols": 18
+ },
+ "lipo/checkpoints.csv": {
+  "desc": "점검 시점마다 한 줄: 기준 용량과 EIS 개수.",
+  "rows": 7,
+  "cols": {
+   "cycle": "원본의 점검 이름표(EIS_cycles.csv)",
+   "n_stress_done": "그 점검 전에 끝난 가혹 사이클 수(충전 시작 전압으로 판정). 그림의 가로축은 이것을 쓴다",
+   "q_std_dis_Ah": "1 A 방전 용량(적분)",
+   "q_std_file_Ah": "원본 Capacity_std.csv",
+   "q_std_chg_Ah / q_std_chg_cc_Ah": "뒤따르는 1 A CC-CV 충전 용량 / 그중 정전류 구간",
+   "q_topup_Ah / v_topup_start_V": "기준 방전 전 보충 충전량과 그 시작 전압",
+   "n_eis / n_pardisch": "EIS 개수 / 부분 방전 개수",
+   "q_par_sum_Ah": "부분 방전 합(쉬는 시간이 있어 기준 용량보다 클 수 있다)",
+   "q_stress_before_Ah / q_stress_after_Ah": "점검 바로 앞 / 바로 뒤 가혹 사이클의 3 A 방전 용량"
+  },
+  "n_cols": 13
+ },
+ "lipo/pardisch.csv": {
+  "desc": "EIS 사이 부분 방전마다 한 줄.",
+  "rows": 63,
+  "cols": {
+   "k": "k번째 EIS 다음의 부분 방전",
+   "soc_cc": "그 EIS 를 잴 때의 SOC",
+   "q_par_Ah": "부분 방전량",
+   "v_par_start_V": "부분 방전 첫 점(0.3초, 부하 걸린) 전압"
+  },
+  "n_cols": 5
+ },
+ "lipo/checkpoint_curves.csv": {
+  "desc": "점검 시점의 1 A 방전·충전 곡선을 SOC 격자(0.005 간격)에 올린 것과 근사 OCV 두 가지. 저율속 곡선이 없어서 만든 대용품이다.",
+  "rows": 1407,
+  "cols": {
+   "cycle": "점검 시점",
+   "soc": "각 곡선 자신의 용량으로 정한 SOC",
+   "q_dis_Ah": "만충에서부터의 방전량",
+   "v_dis_V": "1 A 방전 전압",
+   "v_chg_V": "1 A 정전류 충전 전압(정전압 구간은 빈칸)",
+   "v_avg_V": "근사 OCV ①: 충전과 방전의 평균(대칭인 과전압이 상쇄된다고 가정)",
+   "r_sum_Ohm": "ECM 의 R0+R1+R2 를 soc_cc 로 보간(범위 밖은 빈칸)",
+   "v_dis_ir_V / v_chg_ir_V": "근사 OCV ②: 저항 강하만 보정(확산 분극은 남는다)"
+  },
+  "n_cols": 9
+ },
+ "lfp_eis/spectra.csv": {
+  "desc": "IFR14500(LFP) 셀의 SOC별 EIS. 두 번 잰 묶음(run 1 = 2023-06-07~08, run 2 = 2023-07-03~04).",
+  "rows": 1120,
+  "cols": {
+   "file": "원본 파일 이름",
+   "run": "측정 묶음",
+   "start": "파일 이름의 날짜·시각",
+   "soc_pct": "SOC[%]",
+   "freq_Hz": "주파수",
+   "zre_Ohm": "R(ohm) 열",
+   "zim_Ohm": "X(ohm) 열(음수가 용량성)",
+   "v_V": "측정 중 전압",
+   "T_degC": "온도(전부 20)",
+   "range_Ohm": "측정 범위"
+  },
+  "n_cols": 10
+ },
+ "lfp_eis/features.csv": {
+  "desc": "LFP EIS 스펙트럼마다 한 줄.",
+  "rows": 40,
+  "cols": {
+   "v_mean_V / v_drift_V": "측정 중 평균 전압과 처음~끝 변화",
+   "나머지": "lipo/eis_features 와 같은 정의"
+  },
+  "n_cols": 20
+ },
+ "cell_capacity/summary.csv": {
+  "desc": "EBD-A20H 방전기로 잰 셀 11개의 정전류 방전. 셀마다 한 줄.",
+  "rows": 11,
+  "cols": {
+   "mode, i_set_A, v_cut_set_V": "머리 정보의 방전 방식(D-CC), 설정 전류, 종지 전압",
+   "q_hdr_mAh / e_hdr_mWh / v_avg_hdr_V": "장비가 적은 용량·에너지·평균 전압",
+   "q_int_mAh / e_int_mWh": "시계열을 적분한 값",
+   "q_diff_mAh": "적분값 - 장비값",
+   "v_first_load_V / v_at_50pct_V / v_end_V": "부하 첫 점, 방전 시간 절반, 마지막 전압"
+  },
+  "n_cols": 21
+ },
+ "cell_capacity/timeseries.csv.gz": {
+  "desc": "위 방전의 시계열(2초 간격).",
+  "rows": 109374,
+  "cols": {
+   "cell": "BATT 번호",
+   "t_s": "시간",
+   "i_A": "방전 전류(양수)",
+   "v_V": "전압",
+   "q_mAh": "적분한 방전량"
+  },
+  "n_cols": 5
+ }
+}

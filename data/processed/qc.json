@@ -1,0 +1,170 @@
+{
+ "lipo_timeseries": {
+  "n_files": 494,
+  "n_rows_raw": 1215848,
+  "n_rows_kept": 1088955,
+  "files_with_duplicate_prefix": 46,
+  "rows_dropped_as_duplicate": 126885,
+  "files_paused_and_resumed": [
+   "2_79_stresscharge.csv",
+   "2_196_stressdischarge.csv"
+  ],
+  "rows_dropped_as_overlap": 8,
+  "dup_prefix_by_kind": {
+   "stresscharge.csv": 45,
+   "stdcharge.csv": 1
+  }
+ },
+ "lipo_capacity": {
+  "n_cycles_timeseries": 205,
+  "n_cycles_capacity_file": 204,
+  "cycles_missing_in_capacity_file": [
+   204
+  ],
+  "max_abs_diff_integrated_vs_file_Ah": 2.9034171067365833e-08,
+  "max_abs_diff_curve_end_vs_file_Ah": 0.0,
+  "q_dis_first_last_Ah": [
+   0.9665708798543757,
+   0.664085286506453
+  ],
+  "cycles_right_after_checkpoint": [
+   0,
+   45,
+   90,
+   117,
+   136,
+   181
+  ],
+  "checkpoint_label_to_n_stress_done": {
+   "0": 0,
+   "45": 45,
+   "90": 90,
+   "116": 117,
+   "135": 136,
+   "180": 181,
+   "204": 205
+  }
+ },
+ "lipo_eis": {
+  "n_spectra": 63,
+  "n_fit_rows": 63,
+  "spectra_per_cycle": {
+   "0": 11,
+   "45": 10,
+   "90": 10,
+   "116": 10,
+   "135": 10,
+   "180": 9,
+   "204": 3
+  },
+  "freq_range_Hz": [
+   0.1989736,
+   4998.181
+  ],
+  "points_per_spectrum": 45,
+  "ecm_rmse_mOhm_tail_exp_1": 1.6902819816601253,
+  "ecm_rmse_mOhm_tail_exp_0.5": 0.14863743300565183,
+  "soc_file_vs_soc_cc_max_abs_diff_by_cycle": {
+   "0": 0.0782,
+   "45": 0.0,
+   "90": 0.0,
+   "116": 0.0,
+   "135": 0.0,
+   "180": 0.0,
+   "204": 0.0
+  },
+  "soc_file_cycle0": [
+   1.0,
+   0.9026,
+   0.8831,
+   0.7854,
+   0.6878,
+   0.5901,
+   0.4924,
+   0.395,
+   0.2974,
+   0.1997,
+   0.102
+  ],
+  "soc_cc_cycle0": [
+   1.0,
+   0.9026,
+   0.8049,
+   0.7073,
+   0.6096,
+   0.5119,
+   0.4145,
+   0.3168,
+   0.2192,
+   0.1215,
+   0.0241
+  ]
+ },
+ "lipo_checkpoint_curves": {
+  "std_curve_file_vs_timeseries_max_dV": 0.0,
+  "mean_chg_minus_dis_gap_V_by_cycle": {
+   "0": 0.4444,
+   "45": 0.4359,
+   "90": 0.4634,
+   "116": 0.4799,
+   "135": 0.4931,
+   "180": 0.5626,
+   "204": 0.585
+  }
+ },
+ "lfp_eis": {
+  "n_files": 40,
+  "soc_levels_by_run": {
+   "1": 20,
+   "2": 20
+  },
+  "soc_missing_by_run": {
+   "1": [],
+   "2": []
+  },
+  "points_per_spectrum": [
+   28
+  ],
+  "freq_range_Hz": [
+   0.01,
+   1000.0
+  ],
+  "T_unique_degC": [
+   20
+  ],
+  "range_unique_Ohm": [
+   0.3,
+   3.0
+  ],
+  "v_range_V": [
+   2.98815,
+   3.44898
+  ]
+ },
+ "cell_capacity": {
+  "n_cells": 11,
+  "q_hdr_mAh": {
+   "1": 633.0,
+   "2": 643.0,
+   "3": 637.0,
+   "4": 648.0,
+   "5": 683.0,
+   "6": 670.0,
+   "7": 674.0,
+   "8": 682.0,
+   "9": 676.0,
+   "10": 668.0,
+   "11": 675.0
+  },
+  "max_abs_q_int_minus_hdr_mAh": 0.5166666666664241,
+  "modes": [
+   "D-CC"
+  ],
+  "i_set_A": [
+   0.12
+  ],
+  "v_cut_V": [
+   2.0
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "a_vs_pybamm": {
+  "n_cases": 10,
+  "n_compared": 6,
+  "max_abs_d_sto": 0.00011984893573077984,
+  "max_rel_d_Q": 0.00019538271584406498,
+  "excluded": [
+   {
+    "set": "Ai2020",
+    "lam_ne": 0.0,
+    "lam_pe": 0.1,
+    "lli": 0.0,
+    "pybamm_v_resid": -0.1442,
+    "my_v_resid": -0.0
+   },
+   {
+    "set": "Ai2020",
+    "lam_ne": 0.0,
+    "lam_pe": 0.0,
+    "lli": 0.15,
+    "pybamm_v_resid": 0.9711,
+    "my_v_resid": -0.0
+   },
+   {
+    "set": "Ai2020",
+    "lam_ne": 0.1,
+    "lam_pe": 0.05,
+    "lli": 0.2,
+    "pybamm_v_resid": 0.8929,
+    "my_v_resid": 0.0
+   },
+   {
+    "set": "Chen2020",
+    "lam_ne": 0.1,
+    "lam_pe": 0.0,
+    "lli": 0.0,
+    "pybamm_v_resid": -0.0228,
+    "my_v_resid": -0.0244
+   }
+  ],
+  "my_max_abs_v_resid_V": 0.02442113639690735,
+  "my_max_abs_li_resid_Ah": 0.0
+ },
+ "b_lipo_bol": {
+  "v_avg_V": {
+   "Li(Ni0.4Co0.6)O2": 0.0129,
+   "NMC811": 0.0144,
+   "NMC532": 0.017,
+   "LCO": 0.0193
+  },
+  "v_dis_ir_V": {
+   "NMC532": 0.0148,
+   "Li(Ni0.4Co0.6)O2": 0.017,
+   "NMC811": 0.0209,
+   "LCO": 0.0409
+  }
+ },
+ "c_synthetic": {
+  "n": 2000,
+  "by_set": {
+   "Ai2020": 1000,
+   "Ecker2015": 1000
+  },
+  "q_rel_range": [
+   0.35849086466461366,
+   1.0130620033997302
+  ],
+  "q_rel_bol": [
+   1.0,
+   1.0
+  ],
+  "corr_q_rel": {
+   "lli": -0.56,
+   "lam_pe": -0.156,
+   "lam_ne": -0.242
+  },
+  "n_clamp100": 342,
+  "n_clamp0": 754
+ }
+}
