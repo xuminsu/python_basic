@@ -1,3 +1,14 @@
+# 데이터·결과물·계획 (공개 안 함)
+/data/
+/outputs/
+/models/
+/results/
+/reports/
+/src/
+
+# 기타
 *.csv
 *.csv.gz
-.DS_store
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
