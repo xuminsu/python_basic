@@ -1,4 +1,4 @@
-# data/processed — 데이터 사전과 품질 점검
+x# data/processed — 데이터 사전과 품질 점검
 
 > 이 파일은 `src/05_write_readme.py` 가 만든다. 직접 고치지 말고 스크립트를 고친다.
 > 원본(`data/LiPO_1`, `data/LiPO_1_fit`, `data/EIS`, `data/Cell_capacity`)은 읽기만 했다.
